@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" class="h-full" data-theme="dark">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bobby Tech — Fix. Innovate. Empower.</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: ['class','[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { scroll-behavior: smooth; }
+    .gradient-text {
+      background: linear-gradient(135deg, #0A84FF 0%, #5AC8FA 50%, #0A84FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    [data-theme="light"] .glass {
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .card-hover { transition: transform 0.4s cubic-bezier(.22,.68,0,1.2), box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(10,132,255,0.15); }
+    .hero-glow {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(10,132,255,0.2) 0%, transparent 70%);
+      filter: blur(80px); pointer-events: none;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes slideIn { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes pulse-ring { 0%{transform:scale(0.8);opacity:1} 100%{transform:scale(2);opacity:0} }
+    .anim-float { animation: float 4s ease-in-out infinite; }
+    .anim-fade-up { animation: fadeUp 0.8s ease forwards; }
+    .anim-slide-in { animation: slideIn 0.6s ease forwards; }
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: #0A84FF; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .section-reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(.22,.68,0,1.2); }
+    .section-reveal.visible { opacity: 1; transform: translateY(0); }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(.22,.68,0,1.2); }
+    .mobile-menu.open { transform: translateX(0); }
+    .bt-logo { font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -2px; }
+    .bt-logo span { display: inline-block; }
+    .pricing-toggle-active { background: #0A84FF !important; color: #fff !important; }
+    input:focus, textarea:focus, select:focus { outline: none; box-shadow: 0 0 0 3px rgba(10,132,255,0.3); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(10,132,255,0.3); border-radius: 4px; }
+    .testimonial-card { min-width: 320px; max-width: 360px; flex-shrink: 0; }
+    @media (max-width: 640px) { .testimonial-card { min-width: 280px; } }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-outfit bg-[#0a0a0f] text-white overflow-x-hidden">
+  <div id="app-root" class="w-full h-full overflow-auto"><!-- NAVBAR -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background:transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20"><a href="#hero" class="flex items-center gap-2 group">
+       <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#5AC8FA] flex items-center justify-center transition-transform group-hover:scale-110"><span class="bt-logo text-white text-lg sm:text-xl">BT</span>
+       </div>
+       <div class="hidden sm:block"><span class="font-bold text-lg" id="nav-brand">Bobby Tech</span>
+        <p class="text-[10px] opacity-60 -mt-1 font-mono tracking-wider">FIX · INNOVATE · EMPOWER</p>
+       </div></a>
+      <div class="hidden lg:flex items-center gap-8"><a href="#hero" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Home</a> <a href="#services" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Services</a> <a href="#about" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">About</a> <a href="#academy" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Academy</a> <a href="#shop" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Shop</a> <a href="#pricing" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Pricing</a> <a href="#blog" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Blog</a> <a href="#contact" class="nav-link text-sm font-medium opacity-80 hover:opacity-100 transition">Contact</a>
+      </div>
+      <div class="flex items-center gap-3"><button id="theme-toggle" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:scale-110 transition-transform" aria-label="Toggle theme"> <i data-lucide="moon" class="w-5 h-5" id="theme-icon-moon"></i> <i data-lucide="sun" class="w-5 h-5 hidden" id="theme-icon-sun"></i> </button> <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A84FF] hover:bg-[#0070E0] text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-blue-500/25"> Get a Quote </a> <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-full glass flex items-center justify-center" aria-label="Menu"> <i data-lucide="menu" class="w-5 h-5"></i> </button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- MOBILE MENU -->
+   <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full z-[60] bg-[#0a0a0f]/95 backdrop-blur-xl border-l border-white/10 p-6" role="dialog" aria-label="Mobile navigation"><button id="mobile-close" class="absolute top-5 right-5 w-10 h-10 rounded-full glass flex items-center justify-center" aria-label="Close menu"> <i data-lucide="x" class="w-5 h-5"></i> </button>
+    <div class="mt-16 flex flex-col gap-4"><a href="#hero" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Home</a> <a href="#services" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Services</a> <a href="#about" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">About</a> <a href="#academy" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Academy</a> <a href="#shop" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Shop</a> <a href="#pricing" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Pricing</a> <a href="#blog" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Blog</a> <a href="#contact" class="mobile-nav-link text-lg font-medium py-2 border-b border-white/10 hover:text-[#0A84FF] transition">Contact</a> <a href="#contact" class="mt-4 text-center px-5 py-3 rounded-full bg-[#0A84FF] text-white font-semibold">Get a Quote</a>
+    </div>
+   </div>
+   <div id="mobile-overlay" class="fixed inset-0 z-[55] bg-black/50 hidden" aria-hidden="true"></div><!-- HERO -->
+   <section id="hero" class="relative min-h-[100%] flex items-center overflow-hidden">
+    <div class="hero-glow" style="top:-10%;left:-5%;"></div>
+    <div class="hero-glow" style="bottom:-15%;right:-10%;animation-delay:2s;"></div><!-- Grid pattern -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image:linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.1) 1px, transparent 1px);background-size:60px 60px;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 sm:py-40 w-full">
+     <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      <div class="flex-1 text-center lg:text-left">
+       <div class="anim-fade-up stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-mono tracking-wider mb-6"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> NOW SERVING GLOBALLY
+       </div>
+       <h1 id="hero-headline" class="anim-fade-up stagger-2 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight"><span class="gradient-text">Fix. Innovate.</span><br><span>Empower.</span></h1>
+       <p id="hero-subline" class="anim-fade-up stagger-3 mt-6 text-base sm:text-lg opacity-70 max-w-lg mx-auto lg:mx-0 leading-relaxed">Trusted Electronics Repair &amp; Digital Solutions Since 2023</p>
+       <div class="anim-fade-up stagger-4 mt-8 flex flex-wrap gap-3 justify-center lg:justify-start"><a href="#contact" class="px-6 py-3 rounded-full bg-[#0A84FF] hover:bg-[#0070E0] text-white font-semibold transition-all hover:shadow-lg hover:shadow-blue-500/30 flex items-center gap-2"> <i data-lucide="wrench" class="w-4 h-4"></i> Book a Repair </a> <a href="#contact" class="px-6 py-3 rounded-full glass hover:bg-white/10 font-semibold transition flex items-center gap-2"> <i data-lucide="message-circle" class="w-4 h-4"></i> Get a Quote </a> <a href="#services" class="px-6 py-3 rounded-full glass hover:bg-white/10 font-semibold transition flex items-center gap-2"> <i data-lucide="arrow-right" class="w-4 h-4"></i> Explore Services </a>
+       </div>
+       <div class="anim-fade-up stagger-5 mt-10 flex items-center gap-6 justify-center lg:justify-start">
+        <div class="text-center">
+         <p class="text-2xl font-bold gradient-text" id="counter-devices">5,000+</p>
+         <p class="text-xs opacity-50 mt-1">Devices Fixed</p>
+        </div>
+        <div class="w-px h-10 bg-white/10"></div>
+        <div class="text-center">
+         <p class="text-2xl font-bold gradient-text">3,200+</p>
+         <p class="text-xs opacity-50 mt-1">Happy Clients</p>
+        </div>
+        <div class="w-px h-10 bg-white/10"></div>
+        <div class="text-center">
+         <p class="text-2xl font-bold gradient-text">15+</p>
+         <p class="text-xs opacity-50 mt-1">Countries</p>
+        </div>
+       </div>
+      </div>
+      <div class="flex-1 flex justify-center anim-fade-up stagger-5">
+       <div class="relative anim-float"><!-- 3D-ish device illustration -->
+        <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-3xl bg-gradient-to-br from-[#0A84FF]/20 to-[#5AC8FA]/10 border border-[#0A84FF]/20 flex items-center justify-center relative">
+         <div class="absolute inset-4 rounded-2xl bg-gradient-to-br from-[#0A84FF]/10 to-transparent border border-[#0A84FF]/10 flex items-center justify-center">
+          <svg width="80" height="80" viewbox="0 0 80 80" fill="none"><rect x="20" y="8" width="40" height="64" rx="6" stroke="#0A84FF" stroke-width="2" fill="none" /> <rect x="24" y="14" width="32" height="48" rx="2" fill="#0A84FF" fill-opacity="0.1" /> <circle cx="40" cy="68" r="2" fill="#0A84FF" /> <path d="M32 30 L40 22 L48 30" stroke="#5AC8FA" stroke-width="2" stroke-linecap="round" fill="none" /> <path d="M40 22 L40 42" stroke="#5AC8FA" stroke-width="2" stroke-linecap="round" /> <path d="M30 38 L50 38" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+          </svg>
+         </div><!-- Orbiting dots -->
+         <div class="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#0A84FF] flex items-center justify-center" style="animation:float 3s ease-in-out infinite;"><i data-lucide="cpu" class="w-3 h-3 text-white"></i>
+         </div>
+         <div class="absolute -bottom-2 -left-2 w-8 h-8 rounded-full bg-[#5AC8FA]/20 border border-[#5AC8FA]/30 flex items-center justify-center" style="animation:float 3.5s ease-in-out infinite 0.5s;"><i data-lucide="shield-check" class="w-4 h-4 text-[#5AC8FA]"></i>
+         </div>
+         <div class="absolute top-1/2 -right-6 w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center" style="animation:float 4s ease-in-out infinite 1s;"><i data-lucide="check" class="w-3 h-3 text-green-400"></i>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40"><span class="text-xs font-mono tracking-wider">SCROLL</span> <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+    </div>
+   </section><!-- SERVICES -->
+   <section id="services" class="relative py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">OUR SERVICES</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">What We <span class="gradient-text">Do Best</span></h2>
+      <p class="mt-4 opacity-60 max-w-xl mx-auto">From cracked screens to full IT infrastructure — we've got you covered with expert solutions.</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid"><!-- Services populated by JS -->
+     </div>
+    </div>
+   </section><!-- WHY CHOOSE US -->
+   <section id="why-us" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">WHY BOBBY TECH</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">Why <span class="gradient-text">Choose Us</span></h2>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="why-grid"></div>
+    </div>
+   </section><!-- ABOUT -->
+   <section id="about" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">ABOUT US</span>
+       <h2 id="about-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Our <span class="gradient-text">Story</span></h2>
+       <p id="about-desc" class="opacity-70 leading-relaxed mb-6">Founded in 2023, Bobby Tech started with a simple mission: make quality electronics repair accessible and affordable for everyone. What began as a small repair shop has grown into a global digital solutions company, serving clients across 15+ countries.</p>
+       <div class="grid grid-cols-2 gap-4 mb-8">
+        <div class="glass rounded-xl p-4 text-center">
+         <p class="text-2xl font-bold gradient-text">2023</p>
+         <p class="text-xs opacity-50 mt-1">Founded</p>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+         <p class="text-2xl font-bold gradient-text">50+</p>
+         <p class="text-xs opacity-50 mt-1">Team Members</p>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-3"><span class="px-4 py-2 rounded-full glass text-sm font-medium"><i data-lucide="heart" class="w-3.5 h-3.5 inline mr-1 text-[#0A84FF]"></i> Trust</span> <span class="px-4 py-2 rounded-full glass text-sm font-medium"><i data-lucide="lightbulb" class="w-3.5 h-3.5 inline mr-1 text-[#0A84FF]"></i> Innovation</span> <span class="px-4 py-2 rounded-full glass text-sm font-medium"><i data-lucide="users" class="w-3.5 h-3.5 inline mr-1 text-[#0A84FF]"></i> Accessibility</span> <span class="px-4 py-2 rounded-full glass text-sm font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 inline mr-1 text-[#0A84FF]"></i> Global Vision</span>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="w-full aspect-square max-w-md mx-auto rounded-3xl bg-gradient-to-br from-[#0A84FF]/10 to-[#5AC8FA]/5 border border-[#0A84FF]/15 flex items-center justify-center overflow-hidden">
+        <div class="text-center p-8">
+         <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#0A84FF] to-[#5AC8FA] flex items-center justify-center mx-auto mb-4"><span class="bt-logo text-white text-4xl">BT</span>
+         </div>
+         <p class="font-bold text-xl mb-1">Bobby Tech</p>
+         <p class="text-sm opacity-50 font-mono">Fix · Innovate · Empower</p>
+         <div class="mt-6 flex justify-center gap-3">
+          <div class="w-3 h-3 rounded-full bg-[#0A84FF]"></div>
+          <div class="w-3 h-3 rounded-full bg-[#5AC8FA]"></div>
+          <div class="w-3 h-3 rounded-full bg-[#0A84FF]/50"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ACADEMY -->
+   <section id="academy" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">BOBBY TECH ACADEMY</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">Learn From <span class="gradient-text">The Experts</span></h2>
+      <p class="mt-4 opacity-60 max-w-xl mx-auto">Training the next generation of repair &amp; IT professionals with hands-on, industry-relevant courses.</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="academy-grid"></div>
+     <div class="mt-10 text-center"><a href="#contact" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0A84FF] hover:bg-[#0070E0] text-white font-semibold transition-all hover:shadow-lg hover:shadow-blue-500/25"> <i data-lucide="graduation-cap" class="w-5 h-5"></i> Enroll Now </a>
+     </div>
+    </div>
+   </section><!-- SHOP -->
+   <section id="shop" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">SHOP</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">Quality <span class="gradient-text">Products</span></h2>
+      <p class="mt-4 opacity-60 max-w-xl mx-auto">Accessories, refurbished gadgets, and software tools — all tested and guaranteed.</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shop-grid"></div>
+    </div>
+   </section><!-- PRICING -->
+   <section id="pricing" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">PRICING</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">Transparent <span class="gradient-text">Pricing</span></h2>
+      <div class="mt-6 inline-flex items-center gap-1 p-1 rounded-full glass"><button class="pricing-tab pricing-toggle-active px-5 py-2 rounded-full text-sm font-medium transition" data-tab="individual">Individual</button> <button class="pricing-tab px-5 py-2 rounded-full text-sm font-medium transition opacity-60" data-tab="household">Household</button> <button class="pricing-tab px-5 py-2 rounded-full text-sm font-medium transition opacity-60" data-tab="corporate">Corporate</button>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="pricing-grid"></div>
+    </div>
+   </section><!-- TESTIMONIALS -->
+   <section id="testimonials" class="py-20 sm:py-28 section-reveal overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">TESTIMONIALS</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">What Clients <span class="gradient-text">Say</span></h2>
+     </div>
+     <div class="flex gap-5 overflow-x-auto pb-4 scrollbar-hide" id="testimonials-scroll" style="-webkit-overflow-scrolling:touch;scrollbar-width:none;">
+     </div>
+     <div class="mt-8 flex justify-center gap-4">
+      <div class="flex items-center gap-1"><span class="text-yellow-400 text-lg">★★★★★</span> <span class="text-sm opacity-60 ml-2">4.9/5 Average Rating</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- BLOG -->
+   <section id="blog" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">BLOG</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">Tech <span class="gradient-text">Insights</span></h2>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="blog-grid"></div>
+    </div>
+   </section><!-- CONTACT -->
+   <section id="contact" class="py-20 sm:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1 rounded-full glass text-xs font-mono tracking-wider mb-4 text-[#0A84FF]">CONTACT US</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">Get In <span class="gradient-text">Touch</span></h2>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div>
+       <form id="contact-form" class="space-y-5">
+        <div><label for="c-name" class="block text-sm font-medium mb-2 opacity-80">Full Name</label> <input id="c-name" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl glass border-0 bg-white/5 dark:bg-white/5 text-inherit placeholder-white/30 transition">
+        </div>
+        <div><label for="c-email" class="block text-sm font-medium mb-2 opacity-80">Email Address</label> <input id="c-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl glass border-0 bg-white/5 text-inherit placeholder-white/30 transition">
+        </div>
+        <div><label for="c-phone" class="block text-sm font-medium mb-2 opacity-80">Phone Number</label> <input id="c-phone" type="tel" placeholder="+254..." class="w-full px-4 py-3 rounded-xl glass border-0 bg-white/5 text-inherit placeholder-white/30 transition">
+        </div>
+        <div><label for="c-service" class="block text-sm font-medium mb-2 opacity-80">Service Required</label> <select id="c-service" class="w-full px-4 py-3 rounded-xl glass border-0 bg-white/5 text-inherit transition" style="background-color:rgba(255,255,255,0.05);"> <option value="">Select a service</option> <option>Phone Repair</option> <option>Laptop Repair</option> <option>IT Support</option> <option>Digital Solutions</option> <option>Training / Academy</option> <option>Corporate Solutions</option> <option>Other</option> </select>
+        </div>
+        <div><label for="c-msg" class="block text-sm font-medium mb-2 opacity-80">Message</label> <textarea id="c-msg" rows="4" placeholder="Describe your issue or request..." class="w-full px-4 py-3 rounded-xl glass border-0 bg-white/5 text-inherit placeholder-white/30 transition resize-none"></textarea>
+        </div><button type="submit" class="w-full px-6 py-3.5 rounded-xl bg-[#0A84FF] hover:bg-[#0070E0] text-white font-semibold transition-all hover:shadow-lg hover:shadow-blue-500/25 flex items-center justify-center gap-2"> <i data-lucide="send" class="w-4 h-4"></i> Send Message </button>
+        <div id="form-success" class="hidden text-center py-3 px-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm"><i data-lucide="check-circle" class="w-4 h-4 inline mr-1"></i> Message sent! We'll get back to you soon.
+        </div>
+       </form>
+      </div>
+      <div class="space-y-6">
+       <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold text-lg mb-4">Direct Contact</h3>
+        <div class="space-y-4"><a href="https://wa.me/254710183033" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 opacity-80 hover:opacity-100 transition group">
+          <div class="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center group-hover:bg-green-500/25 transition"><i data-lucide="message-circle" class="w-5 h-5 text-green-400"></i>
+          </div>
+          <div>
+           <p class="text-sm font-medium">WhatsApp</p>
+           <p id="display-phone" class="text-xs opacity-60">+254 710 183 033</p>
+          </div></a> <a href="mailto:bobbytech.fix@gmail.com" class="flex items-center gap-3 opacity-80 hover:opacity-100 transition group">
+          <div class="w-10 h-10 rounded-full bg-[#0A84FF]/15 flex items-center justify-center group-hover:bg-[#0A84FF]/25 transition"><i data-lucide="mail" class="w-5 h-5 text-[#0A84FF]"></i>
+          </div>
+          <div>
+           <p class="text-sm font-medium">Email</p>
+           <p id="display-email" class="text-xs opacity-60">bobbytech.fix@gmail.com</p>
+          </div></a> <a href="tel:+254710183033" class="flex items-center gap-3 opacity-80 hover:opacity-100 transition group">
+          <div class="w-10 h-10 rounded-full bg-purple-500/15 flex items-center justify-center group-hover:bg-purple-500/25 transition"><i data-lucide="phone" class="w-5 h-5 text-purple-400"></i>
+          </div>
+          <div>
+           <p class="text-sm font-medium">Call Us</p>
+           <p class="text-xs opacity-60">+254 710 183 033</p>
+          </div></a>
+        </div>
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold text-lg mb-4">Follow Us</h3>
+        <div class="flex flex-wrap gap-3"><a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="Facebook"><i data-lucide="facebook" class="w-5 h-5"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="Twitter"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+        </div>
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold text-lg mb-2">Business Hours</h3>
+        <div class="space-y-2 text-sm opacity-70">
+         <p>Mon – Fri: 8:00 AM – 6:00 PM</p>
+         <p>Saturday: 9:00 AM – 4:00 PM</p>
+         <p>Sunday: Closed</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="border-t border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#5AC8FA] flex items-center justify-center"><span class="bt-logo text-white text-lg">BT</span>
+        </div><span class="font-bold text-lg">Bobby Tech</span>
+       </div>
+       <p class="text-sm opacity-50 leading-relaxed">Fix. Innovate. Empower.<br>
+        Your trusted partner in electronics repair and digital solutions.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4">Quick Links</h4>
+       <div class="space-y-2 text-sm opacity-60"><a href="#hero" class="block hover:opacity-100 hover:text-[#0A84FF] transition">Home</a> <a href="#services" class="block hover:opacity-100 hover:text-[#0A84FF] transition">Services</a> <a href="#shop" class="block hover:opacity-100 hover:text-[#0A84FF] transition">Shop</a> <a href="#academy" class="block hover:opacity-100 hover:text-[#0A84FF] transition">Academy</a> <a href="#contact" class="block hover:opacity-100 hover:text-[#0A84FF] transition">Contact</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4">Services</h4>
+       <div class="space-y-2 text-sm opacity-60">
+        <p>Phone &amp; Laptop Repair</p>
+        <p>IT Support</p>
+        <p>Digital Solutions</p>
+        <p>Corporate Packages</p>
+        <p>Training Academy</p>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4">Contact</h4>
+       <div class="space-y-2 text-sm opacity-60">
+        <p>📱 +254 710 183 033</p>
+        <p>📧 bobbytech.fix@gmail.com</p>
+        <p>🌐 www.bobbytech.co.ke</p>
+       </div>
+       <div class="flex gap-3 mt-4"><a href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-[#0A84FF]/20 transition" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm opacity-40">© Bobby Tech, Since 2023. All rights reserved.</p>
+      <p class="text-sm opacity-40 font-mono">Fix · Innovate · Empower</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // ========== DATA ==========
+    const servicesData = [
+      { icon:'smartphone', title:'Phone Repair', desc:'Screen replacements, battery swaps, water damage recovery, and more for all major brands.', color:'#0A84FF' },
+      { icon:'laptop', title:'Laptop Repair', desc:'Hardware upgrades, software issues, screen repairs, and full diagnostics.', color:'#5AC8FA' },
+      { icon:'tv', title:'TV & Display Repair', desc:'LED, LCD, Smart TV repairs — picture issues, sound problems, and board-level fixes.', color:'#34C759' },
+      { icon:'server', title:'IT Support', desc:'OS installation, data recovery, cybersecurity, networking, and remote support.', color:'#FF9500' },
+      { icon:'code', title:'Digital Solutions', desc:'Websites, mobile apps, branding, consulting, and full digital transformation.', color:'#AF52DE' },
+      { icon:'building', title:'Corporate Solutions', desc:'IT contracts, bulk repairs, infrastructure setup, and dedicated support plans.', color:'#FF3B30' }
+    ];
+
+    const whyData = [
+      { icon:'zap', title:'Quick Turnaround', desc:'Most repairs completed within 24–48 hours.' },
+      { icon:'badge-dollar-sign', title:'Affordable Pricing', desc:'Competitive rates with no hidden charges.' },
+      { icon:'award', title:'Expert Technicians', desc:'Certified professionals with years of experience.' },
+      { icon:'shield-check', title:'Warranty Guarantee', desc:'All repairs backed by our quality warranty.' }
+    ];
+
+    const coursesData = [
+      { icon:'cpu', title:'Electronics Repair', duration:'8 Weeks', level:'Beginner → Advanced', desc:'Master phone, laptop, and appliance repair.' },
+      { icon:'network', title:'Computer & Networking', duration:'10 Weeks', level:'Intermediate', desc:'Build and maintain computer networks.' },
+      { icon:'shield', title:'Cybersecurity', duration:'12 Weeks', level:'Advanced', desc:'Protect systems from digital threats.' },
+      { icon:'code-2', title:'Coding & Web Dev', duration:'14 Weeks', level:'Beginner → Advanced', desc:'Build websites and web applications.' }
+    ];
+
+    const shopData = [
+      { icon:'battery-charging', title:'Accessories', items:['Chargers','Batteries','Cables','Cases'], badge:'Popular' },
+      { icon:'smartphone', title:'Refurbished Gadgets', items:['Laptops','Phones','Tablets','Monitors'], badge:'Certified' },
+      { icon:'download', title:'Software Tools', items:['Antivirus','OS Licenses','Productivity','Dev Tools'], badge:'Digital' }
+    ];
+
+    const pricingData = {
+      individual: [
+        { name:'Basic Repair', price:'KES 500', period:'starting from', features:['Screen assessment','Basic diagnostics','Software troubleshoot','1-day turnaround'], highlight:false },
+        { name:'Standard Repair', price:'KES 2,000', period:'average', features:['Full diagnostics','Part replacement','Software fixes','3-month warranty'], highlight:true },
+        { name:'Premium Service', price:'KES 5,000', period:'starting from', features:['Board-level repair','Data recovery','Priority service','6-month warranty'], highlight:false }
+      ],
+      household: [
+        { name:'Family Basic', price:'KES 3,000', period:'/month', features:['Up to 3 devices','Priority scheduling','Phone support','Monthly checkup'], highlight:false },
+        { name:'Family Pro', price:'KES 6,000', period:'/month', features:['Up to 6 devices','Same-day service','24/7 support','Quarterly checkup'], highlight:true },
+        { name:'Family Ultimate', price:'KES 10,000', period:'/month', features:['Unlimited devices','VIP priority','Dedicated tech','Monthly maintenance'], highlight:false }
+      ],
+      corporate: [
+        { name:'Startup', price:'KES 15,000', period:'/month', features:['Up to 20 devices','IT support','Remote access','SLA guarantee'], highlight:false },
+        { name:'Business', price:'KES 35,000', period:'/month', features:['Up to 50 devices','On-site support','Infrastructure','Dedicated account mgr'], highlight:true },
+        { name:'Enterprise', price:'Custom', period:'quote', features:['Unlimited scale','24/7 on-site','Full IT management','Custom SLA'], highlight:false }
+      ]
+    };
+
+    const testimonialsData = [
+      { name:'Sarah M.', role:'Small Business Owner', text:'Bobby Tech saved my laptop and all my business data. Incredible service and so affordable!', stars:5 },
+      { name:'James K.', role:'IT Manager, Nexus Corp', text:'Their corporate IT support package transformed our operations. Highly recommend for any business.', stars:5 },
+      { name:'Amina W.', role:'Student', text:'I enrolled in the Electronics Repair course and now I run my own repair shop. Life-changing!', stars:5 },
+      { name:'David O.', role:'Freelance Developer', text:'The digital solutions team built an amazing website for my portfolio. Fast, clean, professional.', stars:5 }
+    ];
+
+    const blogData = [
+      { tag:'Tech Tips', title:'5 Signs Your Phone Battery Needs Replacement', date:'Dec 2024', read:'3 min read' },
+      { tag:'Industry', title:'The Rise of Right-to-Repair in Africa', date:'Nov 2024', read:'5 min read' },
+      { tag:'Company News', title:'Bobby Tech Expands to 3 New Countries', date:'Oct 2024', read:'4 min read' }
+    ];
+
+    // ========== RENDER SECTIONS ==========
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = servicesData.map((s,i) => `
+        <div class="card-hover glass rounded-2xl p-6 group cursor-pointer" style="animation-delay:${i*0.1}s">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110" style="background:${s.color}20;">
+            <i data-lucide="${s.icon}" class="w-6 h-6" style="color:${s.color}"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">${s.title}</h3>
+          <p class="text-sm opacity-60 leading-relaxed">${s.desc}</p>
+          <div class="mt-4 flex items-center gap-1 text-sm font-medium" style="color:${s.color}">
+            Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWhy() {
+      const grid = document.getElementById('why-grid');
+      grid.innerHTML = whyData.map((w,i) => `
+        <div class="text-center glass rounded-2xl p-6 card-hover">
+          <div class="w-14 h-14 rounded-2xl bg-[#0A84FF]/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="${w.icon}" class="w-7 h-7 text-[#0A84FF]"></i>
+          </div>
+          <h3 class="font-bold mb-2">${w.title}</h3>
+          <p class="text-sm opacity-60">${w.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAcademy() {
+      const grid = document.getElementById('academy-grid');
+      grid.innerHTML = coursesData.map((c,i) => `
+        <div class="glass rounded-2xl p-6 card-hover group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A84FF]/10 flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
+            <i data-lucide="${c.icon}" class="w-6 h-6 text-[#0A84FF]"></i>
+          </div>
+          <h3 class="font-bold mb-1">${c.title}</h3>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[#0A84FF]/10 text-[#0A84FF]">${c.duration}</span>
+            <span class="text-xs opacity-40">${c.level}</span>
+          </div>
+          <p class="text-sm opacity-60">${c.desc}</p>
+          <div class="mt-3 flex items-center gap-1 text-xs font-medium opacity-40 group-hover:opacity-100 transition">
+            <i data-lucide="award" class="w-3 h-3"></i> Certificate Included
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderShop() {
+      const grid = document.getElementById('shop-grid');
+      grid.innerHTML = shopData.map(s => `
+        <div class="glass rounded-2xl p-6 card-hover relative overflow-hidden">
+          <span class="absolute top-4 right-4 text-[10px] px-3 py-1 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] font-mono">${s.badge}</span>
+          <div class="w-12 h-12 rounded-xl bg-[#0A84FF]/10 flex items-center justify-center mb-4">
+            <i data-lucide="${s.icon}" class="w-6 h-6 text-[#0A84FF]"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-3">${s.title}</h3>
+          <div class="space-y-2">
+            ${s.items.map(item => `<p class="text-sm opacity-60 flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-400"></i>${item}</p>`).join('')}
+          </div>
+          <button class="mt-5 w-full py-2.5 rounded-xl glass hover:bg-[#0A84FF]/15 text-sm font-medium transition flex items-center justify-center gap-2">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i> Browse
+          </button>
+        </div>
+      `).join('');
+    }
+
+    let currentPricingTab = 'individual';
+    function renderPricing(tab) {
+      currentPricingTab = tab || currentPricingTab;
+      const grid = document.getElementById('pricing-grid');
+      const data = pricingData[currentPricingTab];
+      grid.innerHTML = data.map(p => `
+        <div class="relative glass rounded-2xl p-6 card-hover ${p.highlight ? 'ring-2 ring-[#0A84FF]' : ''}">
+          ${p.highlight ? '<span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#0A84FF] text-white text-xs font-bold">Most Popular</span>' : ''}
+          <h3 class="font-bold text-lg mb-1">${p.name}</h3>
+          <div class="mb-4">
+            <span class="text-3xl font-black gradient-text">${p.price}</span>
+            <span class="text-sm opacity-40 ml-1">${p.period}</span>
+          </div>
+          <div class="space-y-3 mb-6">
+            ${p.features.map(f => `<p class="text-sm opacity-70 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-[#0A84FF]"></i>${f}</p>`).join('')}
+          </div>
+          <a href="#contact" class="block w-full py-3 rounded-xl text-center text-sm font-semibold transition ${p.highlight ? 'bg-[#0A84FF] hover:bg-[#0070E0] text-white' : 'glass hover:bg-white/10'}">
+            ${p.price === 'Custom' ? 'Contact Us' : 'Get Started'}
+          </a>
+        </div>
+      `).join('');
+      // Update tabs
+      document.querySelectorAll('.pricing-tab').forEach(t => {
+        t.classList.toggle('pricing-toggle-active', t.dataset.tab === currentPricingTab);
+        t.classList.toggle('opacity-60', t.dataset.tab !== currentPricingTab);
+      });
+      lucide.createIcons();
+    }
+
+    function renderTestimonials() {
+      const container = document.getElementById('testimonials-scroll');
+      container.innerHTML = testimonialsData.map(t => `
+        <div class="testimonial-card glass rounded-2xl p-6 flex-shrink-0">
+          <div class="flex items-center gap-1 mb-3 text-yellow-400">${'★'.repeat(t.stars)}</div>
+          <p class="text-sm opacity-80 leading-relaxed mb-4">"${t.text}"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#0A84FF] to-[#5AC8FA] flex items-center justify-center text-white font-bold text-sm">${t.name[0]}</div>
+            <div>
+              <p class="font-semibold text-sm">${t.name}</p>
+              <p class="text-xs opacity-50">${t.role}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBlog() {
+      const grid = document.getElementById('blog-grid');
+      const colors = ['#0A84FF','#5AC8FA','#34C759'];
+      grid.innerHTML = blogData.map((b,i) => `
+        <div class="glass rounded-2xl overflow-hidden card-hover group cursor-pointer">
+          <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,${colors[i]}15,${colors[i]}05);">
+            <i data-lucide="file-text" class="w-12 h-12 opacity-20" style="color:${colors[i]}"></i>
+          </div>
+          <div class="p-5">
+            <span class="text-[10px] px-3 py-1 rounded-full font-mono tracking-wider" style="background:${colors[i]}15;color:${colors[i]}">${b.tag}</span>
+            <h3 class="font-bold mt-3 mb-2 group-hover:text-[#0A84FF] transition">${b.title}</h3>
+            <div class="flex items-center gap-3 text-xs opacity-40">
+              <span>${b.date}</span>
+              <span>·</span>
+              <span>${b.read}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ========== THEME ==========
+    let isDark = true;
+    function setTheme(dark) {
+      isDark = dark;
+      const html = document.documentElement;
+      const body = document.body;
+      html.dataset.theme = dark ? 'dark' : 'light';
+      if (dark) {
+        body.style.background = '#0a0a0f';
+        body.style.color = '#ffffff';
+      } else {
+        body.style.background = '#f8f9fc';
+        body.style.color = '#1a1a2e';
+      }
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', dark);
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !dark);
+      // Update light mode styles for glass, inputs, etc
+      document.querySelectorAll('.glass').forEach(el => {
+        if (!dark) {
+          el.style.background = 'rgba(0,0,0,0.03)';
+          el.style.borderColor = 'rgba(0,0,0,0.08)';
+        } else {
+          el.style.background = '';
+          el.style.borderColor = '';
+        }
+      });
+      document.querySelectorAll('input, textarea, select').forEach(el => {
+        el.style.background = dark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)';
+        el.style.color = dark ? '#fff' : '#1a1a2e';
+      });
+    }
+
+    // ========== NAVBAR SCROLL ==========
+    const appRoot = document.getElementById('app-root');
+    appRoot.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (appRoot.scrollTop > 50) {
+        navbar.style.background = isDark ? 'rgba(10,10,15,0.9)' : 'rgba(248,249,252,0.95)';
+        navbar.style.backdropFilter = 'blur(20px)';
+        navbar.style.borderBottom = isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.05)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.borderBottom = 'none';
+      }
+      // Section reveal
+      document.querySelectorAll('.section-reveal').forEach(s => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85) s.classList.add('visible');
+      });
+    });
+
+    // ========== MOBILE MENU ==========
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('open');
+      document.getElementById('mobile-overlay').classList.remove('hidden');
+    });
+    function closeMobile() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.getElementById('mobile-overlay').classList.add('hidden');
+    }
+    document.getElementById('mobile-close').addEventListener('click', closeMobile);
+    document.getElementById('mobile-overlay').addEventListener('click', closeMobile);
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMobile));
+
+    // ========== PRICING TABS ==========
+    document.querySelectorAll('.pricing-tab').forEach(tab => {
+      tab.addEventListener('click', () => renderPricing(tab.dataset.tab));
+    });
+
+    // ========== CONTACT FORM ==========
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 4000);
+    });
+
+    // ========== ELEMENT SDK ==========
+    const defaultConfig = {
+      hero_headline: 'Fix. Innovate. Empower.',
+      hero_subline: 'Trusted Electronics Repair & Digital Solutions Since 2023',
+      about_title: 'Our Story',
+      about_description: 'Founded in 2023, Bobby Tech started with a simple mission: make quality electronics repair accessible and affordable for everyone. What began as a small repair shop has grown into a global digital solutions company, serving clients across 15+ countries.',
+      contact_phone: '+254710183033',
+      contact_email: 'bobbytech.fix@gmail.com',
+      background_color: '#0a0a0f',
+      surface_color: '#0A84FF',
+      text_color: '#ffffff',
+      primary_action_color: '#0A84FF',
+      secondary_action_color: '#5AC8FA',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const c = Object.assign({}, defaultConfig, config);
+
+      // Text updates
+      const headline = document.getElementById('hero-headline');
+      if (headline) {
+        const parts = (c.hero_headline || defaultConfig.hero_headline).split('.');
+        if (parts.length >= 3) {
+          headline.innerHTML = `<span class="gradient-text">${parts[0]}.${parts[1]}.</span><br><span>${parts[2]}.</span>`;
+        } else {
+          headline.innerHTML = `<span class="gradient-text">${c.hero_headline || defaultConfig.hero_headline}</span>`;
+        }
+      }
+      const subline = document.getElementById('hero-subline');
+      if (subline) subline.textContent = c.hero_subline || defaultConfig.hero_subline;
+
+      const aboutTitle = document.getElementById('about-title');
+      if (aboutTitle) aboutTitle.innerHTML = `${c.about_title || defaultConfig.about_title}`;
+
+      const aboutDesc = document.getElementById('about-desc');
+      if (aboutDesc) aboutDesc.textContent = c.about_description || defaultConfig.about_description;
+
+      const displayPhone = document.getElementById('display-phone');
+      if (displayPhone) displayPhone.textContent = c.contact_phone || defaultConfig.contact_phone;
+
+      const displayEmail = document.getElementById('display-email');
+      if (displayEmail) displayEmail.textContent = c.contact_email || defaultConfig.contact_email;
+
+      // Colors
+      document.body.style.backgroundColor = c.background_color || defaultConfig.background_color;
+      document.body.style.color = c.text_color || defaultConfig.text_color;
+
+      // Font
+      const fontFamily = (c.font_family || defaultConfig.font_family) + ', sans-serif';
+      document.body.style.fontFamily = fontFamily;
+
+      // Font size
+      const baseSize = c.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = baseSize + 'px';
+    }
+
+    function mapToCapabilities(config) {
+      const c = Object.assign({}, defaultConfig, config);
+      function makeColor(key) {
+        return {
+          get: () => c[key] || defaultConfig[key],
+          set: (val) => { c[key] = val; window.elementSdk.setConfig({ [key]: val }); }
+        };
+      }
+      return {
+        recolorables: [
+          makeColor('background_color'),
+          makeColor('surface_color'),
+          makeColor('text_color'),
+          makeColor('primary_action_color'),
+          makeColor('secondary_action_color')
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c.font_family || defaultConfig.font_family,
+          set: (val) => { c.font_family = val; window.elementSdk.setConfig({ font_family: val }); }
+        },
+        fontSizeable: {
+          get: () => c.font_size || defaultConfig.font_size,
+          set: (val) => { c.font_size = val; window.elementSdk.setConfig({ font_size: val }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      const c = Object.assign({}, defaultConfig, config);
+      return new Map([
+        ['hero_headline', c.hero_headline || defaultConfig.hero_headline],
+        ['hero_subline', c.hero_subline || defaultConfig.hero_subline],
+        ['about_title', c.about_title || defaultConfig.about_title],
+        ['about_description', c.about_description || defaultConfig.about_description],
+        ['contact_phone', c.contact_phone || defaultConfig.contact_phone],
+        ['contact_email', c.contact_email || defaultConfig.contact_email]
+      ]);
+    }
+
+    // ========== INIT ==========
+    renderServices();
+    renderWhy();
+    renderAcademy();
+    renderShop();
+    renderPricing('individual');
+    renderTestimonials();
+    renderBlog();
+    lucide.createIcons();
+
+    document.getElementById('theme-toggle').addEventListener('click', () => setTheme(!isDark));
+
+    // Trigger section reveals after a moment
+    setTimeout(() => {
+      document.querySelectorAll('.section-reveal').forEach(s => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top < window.innerHeight) s.classList.add('visible');
+      });
+    }, 300);
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dd4fa6b64927e8f',t:'MTc3MzY3NjkwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               </html>
